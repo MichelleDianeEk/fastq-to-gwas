@@ -67,6 +67,7 @@ def main():
     ap.add_argument("--col-std", default="Standardized name")
     ap.add_argument("--col-iso", default="Isolate name")
     ap.add_argument("--col-ploidy", default="Ploidy")
+    ap.add_argument("--exclude", default="")
     ap.add_argument("--out-samples")
     ap.add_argument("--out-mapping")
     ap.add_argument("--out-all-mapping")
@@ -145,6 +146,10 @@ def main():
           "sample_accession", "read_count", "fastq_bytes", "phenotype"]].to_csv(
         args.out_candidates, sep="\t", index=False)
 
+    excl = [x.strip() for x in args.exclude.split(",") if x.strip()]
+    if excl:
+        print(f"Cepas excluidas manualmente: {excl}")
+        cand = cand[~cand["standardized_name"].isin(excl)].reset_index(drop=True)
     if len(cand) < args.n:
         sys.exit(f"ERROR: solo hay {len(cand)} candidatas y se pidieron {args.n}")
     sel = cand.head(args.n).copy()

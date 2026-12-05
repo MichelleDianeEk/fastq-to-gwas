@@ -34,6 +34,7 @@ rule prepare_samples:
         col_ploidy=config["strain_col_ploidy"],
         pheno_url=config["phenotype_url"],
         ena_url=ENA_URL,
+        excl=",".join(config.get("excluir_cepas", [])),
     log:
         "logs/prepare_samples.log",
     shell:
@@ -47,6 +48,7 @@ rule prepare_samples:
             --pheno {output.pheno} \
             --condition '{params.condition}' \
             --n {params.n} \
+            --exclude '{params.excl}' \
             --min-reads {params.min_reads} \
             --col-std '{params.col_std}' \
             --col-iso '{params.col_iso}' \
@@ -69,8 +71,8 @@ rule download_fastq:
     input:
         ancient(SAMPLES_TSV),
     output:
-        r1="data/fastq/{sample}_1.fastq.gz",
-        r2="data/fastq/{sample}_2.fastq.gz",
+        r1=temp("data/fastq/{sample}_1.fastq.gz"),
+        r2=temp("data/fastq/{sample}_2.fastq.gz"),
     params:
         url1=lambda wc: fastq_info(wc, "url_1"),
         url2=lambda wc: fastq_info(wc, "url_2"),

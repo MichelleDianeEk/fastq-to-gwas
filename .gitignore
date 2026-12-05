@@ -22,3 +22,5 @@ __pycache__/
 *.pyc
 snpEff_genes.txt
 snpEff_summary.html
+run_*.log
+results/excluded/
