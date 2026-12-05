@@ -1,0 +1,75 @@
+# =====================================================================
+#  Configuración del pipeline From FASTQ to GWAS (Saccharomyces cerevisiae)
+# =====================================================================
+
+# Etapa del proyecto: 1 = día 1 (QC + alineamiento)
+#                     2 = día 2 (variantes + anotación)
+#                     3 = día 3 (PCA + integración + GWAS + reporte)
+etapa: 1
+
+# Número de cepas que se procesarán desde FASTQ (empezar con 2 y luego subir a 10)
+n_muestras: 2
+
+threads: 4
+
+# ---------------------------------------------------------------------
+# Datos públicos
+# ---------------------------------------------------------------------
+ena_project: "ERP014555"
+
+# Genoma de referencia S288C R64 (NCBI GCF_000146045.2)
+reference_fasta_url: "https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/146/045/GCF_000146045.2_R64/GCF_000146045.2_R64_genomic.fna.gz"
+reference_gff_url: "https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/146/045/GCF_000146045.2_R64/GCF_000146045.2_R64_genomic.gff.gz"
+
+# Archivos del proyecto 1002 Yeast Genomes
+phenotype_url: "http://1002genomes.u-strasbg.fr/files/phenoMatrix_35ConditionsNormalizedByYPD.tab.gz"
+published_genotypes_url: "http://1002genomes.u-strasbg.fr/files/1011GWASMatrix.tar.gz"
+
+# Tabla suplementaria 1 del artículo (Peter et al. 2018), descargada a mano
+strain_table: "data/metadata/strain_table.xls"
+# Nombres EXACTOS de columnas en esa tabla (revisarlos con --inspect, ver GUIA)
+strain_col_standard: "Standardized name"
+strain_col_isolate: "Isolate name"
+strain_col_ploidy: "Ploidy"
+
+# Fenotipo (nombre EXACTO de la columna en phenoMatrix_35ConditionsNormalizedByYPD)
+phenotype_column: "CAMBIAR_POR_LA_CONDICION_ELEGIDA"
+
+# Cepas con al menos este número de reads (pares) para tener buena cobertura
+min_reads: 4000000
+
+# ---------------------------------------------------------------------
+# Control de calidad de reads (fastp)
+# ---------------------------------------------------------------------
+fastp_qual: 20
+fastp_min_len: 50
+
+# ---------------------------------------------------------------------
+# Filtros de variantes (día 2)
+# ---------------------------------------------------------------------
+min_qual: 30
+min_dp: 5
+min_gq: 20
+max_missing: 0.10
+
+# Base de datos SnpEff compatible con R64 (verificar con: snpEff databases | grep -i R64)
+snpeff_db: "R64-1-1.105"
+
+# ---------------------------------------------------------------------
+# Filtros poblacionales y GWAS (día 3)
+#   A = 10 cepas generadas desde FASTQ (demostración)
+#   B = genotipos publicados (GWAS poblacional principal)
+# ---------------------------------------------------------------------
+popqc:
+  A: {maf: 0.05, mac: 2, geno: 0.10, mind: 0.10}
+  B: {maf: 0.05, mac: 5, geno: 0.10, mind: 0.10}
+
+# PCs que se calculan y PCs que se usan como covariables
+pca_calc: {A: 3, B: 10}
+pca_covars: {A: 2, B: 3}
+
+# PLINK 2 exige >=50 muestras para LD pruning y PCA; con pocas cepas se
+# usan --bad-ld y --bad-freqs (solo experimento A)
+muestra_pequena: {A: true, B: false}
+
+min_samples_gwas: {A: 5, B: 50}

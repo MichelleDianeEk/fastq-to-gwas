@@ -1,0 +1,24 @@
+# Datos y resultados pesados (no se suben a GitHub)
+data/
+results/bam/
+results/clean/
+results/gwas/*/*.pgen
+results/gwas/*/*.pvar
+results/gwas/*/*.psam
+results/gwas/*/imported*
+results/gwas/*/renamed.vcf.gz
+results/gwas/*/*.glm.linear
+results/variants/*.vcf.gz
+results/variants/*.csi
+*.fastq.gz
+*.bam
+*.bai
+*.vcf.gz
+
+# Snakemake / Python
+.snakemake/
+logs/
+__pycache__/
+*.pyc
+snpEff_genes.txt
+snpEff_summary.html
