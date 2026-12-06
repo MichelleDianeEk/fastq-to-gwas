@@ -1,6 +1,9 @@
 # From FASTQ to GWAS: pipeline automatizado en *Saccharomyces cerevisiae*
 
-**Autora:** Michelle Diane Ek Poot Pulido — Programación Bioinformática, CUCEI (UdeG), 2026B
+**Alumna:** Michelle Diane Ek Poot Pulido
+**Código:** 211597866 
+**Materia:** Programación Bioinformática
+**Ciclo:** 2026B
 **Gestor de workflows:** Snakemake 9 · **Datos:** 1002 Yeast Genomes (Peter *et al.*, 2018, *Nature*)
 
 ## 1. Descripción
