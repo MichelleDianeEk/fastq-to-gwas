@@ -209,6 +209,40 @@ def annotate_top_snpeff(top, ref, db, outdir):
     return out
 
 
+def load_genes(gff):
+    """Genes del GFF3 de la referencia (cromosomas I..XVI)."""
+    rows = []
+    for line in open(gff):
+        if line.startswith("#"):
+            continue
+        f = line.rstrip("\n").split("\t")
+        if len(f) < 9 or f[2] != "gene":
+            continue
+        at = dict(x.split("=", 1) for x in f[8].split(";") if "=" in x)
+        locus = at.get("locus_tag", at.get("Name", "NA"))
+        name = at.get("gene", at.get("Name", locus))
+        label = name if name == locus else f"{name} ({locus})"
+        rows.append((f[0], int(f[3]), int(f[4]), label))
+    return pd.DataFrame(rows, columns=["chrom", "start", "end", "label"])
+
+
+def annotate_top_gff(top, genes):
+    """Ubica cada SNP dentro de un gen o junto al gen más cercano (sin alelos)."""
+    out = {}
+    for _, r in top.iterrows():
+        sub = genes[genes["chrom"] == ROMAN[r["CHROM"] - 1]]
+        pos = r["POS"]
+        hit = sub[(sub["start"] <= pos) & (sub["end"] >= pos)]
+        if len(hit):
+            out[(r["CHROM"], pos)] = (", ".join(hit["label"]), "within_gene", "NA")
+        elif len(sub):
+            d = np.where(sub["start"] > pos, sub["start"] - pos, pos - sub["end"])
+            i = int(np.argmin(d))
+            out[(r["CHROM"], pos)] = (sub.iloc[i]["label"],
+                                      f"intergenic ({int(d[i])} bp)", "NA")
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--exp", required=True)
@@ -221,6 +255,7 @@ def main():
     ap.add_argument("--annotations", default="NONE")
     ap.add_argument("--ref", required=True)
     ap.add_argument("--snpeff-db", required=True)
+    ap.add_argument("--gff", default="data/reference/annotation.gff3")
     ap.add_argument("--outdir", required=True)
     ap.add_argument("--figdir", required=True)
     a = ap.parse_args()
@@ -249,11 +284,18 @@ def main():
         an["key"] = list(zip(an["CHROM"].map(lambda c: ROMAN.index(c) + 1), an["POS"]))
         lut = {k: (r.Gene, r.Consequence, r.Impact) for k, r in zip(an["key"], an.itertuples())}
     else:
-        try:
-            lut = annotate_top_snpeff(top, a.ref, a.snpeff_db, a.outdir)
-        except Exception as e:  # la anotación no debe tumbar el reporte
-            print("AVISO: no se pudo anotar con SnpEff:", e)
-            lut = {}
+        lut = {}
+        acgt = set("ACGT")
+        if top["REF"].isin(acgt).all() and top["ALT"].isin(acgt).all():
+            try:
+                lut = annotate_top_snpeff(top, a.ref, a.snpeff_db, a.outdir)
+            except Exception as e:  # la anotación no debe tumbar el reporte
+                print("AVISO: no se pudo anotar con SnpEff:", e)
+        else:
+            print("Alelos no nucleotídicos (p. ej. 1/2): SnpEff no aplica; "
+                  "se ubican los SNPs respecto a los genes del GFF3.")
+        if not lut:
+            lut = annotate_top_gff(top, load_genes(a.gff))
     rows = []
     for _, r in top.iterrows():
         gene, cons, imp = lut.get((r["CHROM"], r["POS"]), ("NA", "NA", "NA"))

@@ -5,7 +5,7 @@
 # Etapa del proyecto: 1 = día 1 (QC + alineamiento)
 #                     2 = día 2 (variantes + anotación)
 #                     3 = día 3 (PCA + integración + GWAS + reporte)
-etapa: 2
+etapa: 3
 
 # Número de cepas que se procesarán desde FASTQ (empezar con 2 y luego subir a 10)
 n_muestras: 10

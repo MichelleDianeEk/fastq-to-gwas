@@ -1,0 +1,40 @@
+PLINK v2.0.0-b.1.4 64-bit (7 Nov 2026)
+Options in effect:
+  --allow-extra-chr
+  --chr-set 16 no-x no-y no-xy
+  --geno 0.1
+  --mac 2
+  --maf 0.05
+  --make-pgen
+  --max-alleles 2
+  --mind 0.1
+  --out results/gwas/A/qc
+  --pfile results/gwas/A/imported
+  --snps-only
+
+Hostname: DESKTOP-FL7OF3Q
+Working directory: /home/diane/fastq-to-gwas
+Start time: Sun Dec  6 14:51:55 2026
+
+Random number seed: 1796590315
+7760 MiB RAM detected, ~7120 available; reserving 3880 MiB for main workspace.
+Using up to 4 compute threads.
+10 samples (0 females, 0 males, 10 ambiguous; 10 founders) loaded from
+results/gwas/A/imported.psam.
+147085 variants loaded from results/gwas/A/imported.pvar (--max-alleles +
+--snps-only had no effect).
+Note: No phenotype data present.
+Calculating sample missingness rates... done.
+0 samples removed due to missing genotype data (--mind).
+10 samples (0 females, 0 males, 10 ambiguous; 10 founders) remaining after main
+filters.
+Calculating allele frequencies... done.
+--geno: 0 variants removed due to missing genotype data.
+32039 variants removed due to allele frequency threshold(s)
+(--maf/--max-maf/--mac/--max-mac).
+115046 variants remaining after main filters.
+Writing results/gwas/A/qc.psam ... done.
+Writing results/gwas/A/qc.pvar ... done.
+Writing results/gwas/A/qc.pgen ... done.
+
+End time: Sun Dec  6 14:51:55 2026

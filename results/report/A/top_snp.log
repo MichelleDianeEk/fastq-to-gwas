@@ -1,0 +1,25 @@
+PLINK v2.0.0-b.1.4 64-bit (7 Nov 2026)
+Options in effect:
+  --allow-extra-chr
+  --chr-set 16 no-x no-y no-xy
+  --export A
+  --out results/report/A/top_snp
+  --pfile results/gwas/A/qc
+  --snp 2:6799:T:G
+
+Hostname: DESKTOP-FL7OF3Q
+Working directory: /home/diane/fastq-to-gwas
+Start time: Sun Dec  6 14:57:27 2026
+
+Random number seed: 1796590647
+7760 MiB RAM detected, ~6877 available; reserving 3880 MiB for main workspace.
+Using up to 4 compute threads.
+10 samples (0 females, 0 males, 10 ambiguous; 10 founders) loaded from
+results/gwas/A/qc.psam.
+115046 variants loaded from results/gwas/A/qc.pvar.
+Note: No phenotype data present.
+--snp: 1 variant remaining.
+1 variant remaining after main filters.
+--export A: results/report/A/top_snp.raw written.
+
+End time: Sun Dec  6 14:57:27 2026

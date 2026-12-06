@@ -1,0 +1,10 @@
+metric	value
+experiment	A
+snps_tested_M	114189
+samples_N	10
+bonferroni_threshold	4.379e-07
+bonferroni_-log10	6.359
+n_significant	18
+lambda_GC	5.056
+top_snp	2:6799:T:G
+top_p	8.700e-08

@@ -1,0 +1,10 @@
+check	value
+genotyped_samples	10
+in_mapping	10
+with_valid_phenotype	10
+with_pcs	10
+final_gwas_cohort	10
+excluded	0
+phenotype	YPDCUSO410MM
+pcs_used	PC1,PC2
+validation	PASSED

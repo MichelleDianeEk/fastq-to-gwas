@@ -53,7 +53,7 @@ def popqc_import(wc, input):
         )
     keep = f"results/gwas/B/keep_ids.txt"
     return (
-        f"cut -f1 {input.keep} | tail -n +2 > {keep} && "
+        f"awk -v OFS='\\t' 'NR>1{{print $1,$1}}' {input.keep} > {keep} && "
         f"plink2 --pfile results/gwas/B/input {CHRSET} --keep {keep} "
         f"--make-pgen --out {out}"
     )
