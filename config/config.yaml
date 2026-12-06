@@ -5,7 +5,7 @@
 # Etapa del proyecto: 1 = día 1 (QC + alineamiento)
 #                     2 = día 2 (variantes + anotación)
 #                     3 = día 3 (PCA + integración + GWAS + reporte)
-etapa: 1
+etapa: 2
 
 # Número de cepas que se procesarán desde FASTQ (empezar con 2 y luego subir a 10)
 n_muestras: 10
@@ -56,7 +56,7 @@ min_gq: 20
 max_missing: 0.10
 
 # Base de datos SnpEff compatible con R64 (verificar con: snpEff databases | grep -i R64)
-snpeff_db: "R64-1-1.105"
+snpeff_db: "R64-1-1.115"
 
 # ---------------------------------------------------------------------
 # Filtros poblacionales y GWAS (día 3)
